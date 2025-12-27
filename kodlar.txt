@@ -1,0 +1,25 @@
+SELECT sut_tutar
+FROM alinan_sut
+WHERE tarih BETWEEN '2014-02-13 00:01:12.230' AND '2014-03-01 08:26:56.420';
+
+
+
+create procedure alinan_sut_aylik
+(@t1 date,@t2 date
+)
+as
+begin 
+SELECT sum (sut_tutar)
+FROM alinan_sut
+WHERE tarih BETWEEN @t1 AND @t2
+end
+HÜSEYİN TALHA DUNDAR
+
+
+
+
+SELECT alinan_sut.musteri_kodu,SUM (alinan_sut.sut_tutar)AS B, sum (alinan_sut.urun_tutar) as C
+FROM alinan_sut 
+INNER JOIN verilen_urun ON alinan_sut.musteri_kodu = verilen_urun.musteri_kodu
+group by alinan_sut.musteri_kodu,alinan_sut.sut_tutar,verilen_urun.urun_tutar
+order by B desc
